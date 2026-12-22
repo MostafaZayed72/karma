@@ -1,29 +1,76 @@
 <script setup lang="ts">
 import { businessInfo } from '~/data/business'
+
+const heroSlides = [
+  {
+    src: '/images/gallery-winch.jpg',
+    alt: 'ونش هيدروليك لرفع الموبيليا لأعلى الأدوار - شركة الكارما',
+  },
+  {
+    src: '/images/gallery-truck.jpg',
+    alt: 'سيارات نقل عفش مغلقة ومجهزة - شركة الكارما',
+  },
+  {
+    src: '/images/gallery-crane.jpg',
+    alt: 'معدات حديثة لتنزيل ورفع الأثاث بأمان - شركة الكارما',
+  },
+  {
+    src: '/images/gallery-packing.jpg',
+    alt: 'تغليف احترافي للأثاث والزجاج - شركة الكارما',
+  },
+  {
+    src: '/images/gallery-team.jpg',
+    alt: 'عمالة مدربة على أعلى مستوى لنقل الموبيليا - شركة الكارما',
+  },
+]
+
+const activeSlide = ref(0)
+let slideTimer: ReturnType<typeof setInterval> | null = null
+
+function goToSlide(index: number) {
+  activeSlide.value = index
+}
+
+onMounted(() => {
+  slideTimer = setInterval(() => {
+    activeSlide.value = (activeSlide.value + 1) % heroSlides.length
+  }, 4500)
+})
+
+onUnmounted(() => {
+  if (slideTimer) {
+    clearInterval(slideTimer)
+  }
+})
 </script>
 
 <template>
   <section
     id="hero"
-    class="relative flex min-h-[calc(100svh-4.5rem)] w-full items-center overflow-hidden bg-navy-950 py-14 sm:py-20"
+    class="relative flex min-h-[calc(100svh-4.5rem)] w-full items-center overflow-hidden bg-navy-950 py-12 sm:py-20"
   >
-    <!-- Full-bleed Background Video -->
-    <video
-      autoplay
-      loop
-      muted
-      playsinline
-      preload="metadata"
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
-    >
-      <source src="/videos/hero-moving.mp4" type="video/mp4" />
-    </video>
+    <!-- Responsive Full-bleed Moving & Winch Carousel (All Screens: Mobile to Desktop) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        v-for="(slide, index) in heroSlides"
+        :key="slide.src"
+        class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+        :class="activeSlide === index ? 'opacity-100' : 'opacity-0'"
+      >
+        <img
+          :src="slide.src"
+          :alt="slide.alt"
+          class="h-full w-full object-cover object-center transition-transform duration-[6000ms] ease-out"
+          :class="activeSlide === index ? 'scale-105 sm:scale-110' : 'scale-100'"
+          :loading="index === 0 ? 'eager' : 'lazy'"
+        />
+      </div>
+    </div>
 
-    <!-- Adaptive Contrast Overlay -->
+    <!-- Adaptive Contrast Overlay (Mobile & Desktop) -->
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-950/75 to-navy-950/90 lg:bg-gradient-to-l lg:from-navy-950/92 lg:via-navy-950/78 lg:to-navy-950/60"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-950/88 via-navy-950/78 to-navy-950/92 lg:bg-gradient-to-l lg:from-navy-950/92 lg:via-navy-950/76 lg:to-navy-950/58"
     />
 
     <!-- Brand Blue & Red Ambient Glows -->
@@ -41,7 +88,7 @@ import { businessInfo } from '~/data/business'
         <!-- Text Content -->
         <div class="text-center lg:col-span-7 lg:text-right" data-aos="fade-up">
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-blue-600/25 px-4 py-1.5 text-sm font-semibold text-sky-100 backdrop-blur-sm"
+            class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-blue-600/25 px-4 py-1.5 text-xs font-semibold text-sky-100 backdrop-blur-sm sm:text-sm"
           >
             <span class="h-2 w-2 animate-pulse rounded-full bg-red-500" />
             <span>{{ businessInfo.area }} • {{ businessInfo.availability }}</span>
@@ -152,6 +199,19 @@ import { businessInfo } from '~/data/business'
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Carousel Indicators -->
+      <div class="mt-8 flex items-center justify-center gap-2" aria-label="التحكم في صور الخلفية">
+        <button
+          v-for="(slide, idx) in heroSlides"
+          :key="slide.src"
+          type="button"
+          :aria-label="`عرض الصورة ${idx + 1}`"
+          class="h-2 rounded-full transition-all duration-300"
+          :class="activeSlide === idx ? 'w-8 bg-red-500' : 'w-2.5 bg-white/40 hover:bg-white/70'"
+          @click="goToSlide(idx)"
+        />
       </div>
     </div>
   </section>
