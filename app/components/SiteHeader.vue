@@ -30,22 +30,22 @@ function closeMenu() {
       >
         <BrandLogo size="md" />
         <div class="hidden sm:block">
-          <div class="text-base font-bold text-blue-900 dark:text-white">
+          <div class="text-lg font-bold leading-tight text-blue-900 dark:text-white">
             {{ businessInfo.name }}
           </div>
-          <div class="text-xs font-medium text-red-600 dark:text-red-400">
+          <div class="text-xs font-semibold text-red-600 dark:text-red-400">
             {{ businessInfo.subtitle }}
           </div>
         </div>
       </NuxtLink>
 
       <!-- Desktop Nav -->
-      <nav class="hidden items-center gap-7 lg:flex" aria-label="التنقل الرئيسي">
+      <nav class="hidden items-center gap-2 lg:flex" aria-label="التنقل الرئيسي">
         <NuxtLink
           v-for="link in navLinks"
           :key="link.to"
           :to="link.to"
-          class="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700 dark:text-slate-300 dark:hover:text-red-400"
+          class="rounded-xl px-3.5 py-2 text-[15px] font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-blue-700 dark:text-slate-100 dark:hover:bg-white/10 dark:hover:text-red-400"
         >
           {{ link.label }}
         </NuxtLink>
@@ -55,7 +55,7 @@ function closeMenu() {
       <div class="flex items-center gap-2.5">
         <a
           :href="businessInfo.phones[0].tel"
-          class="hidden items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-red-600/20 transition hover:bg-red-500 sm:inline-flex"
+          class="hidden items-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-[15px] font-bold text-white shadow-sm shadow-red-600/25 transition hover:bg-red-500 sm:inline-flex"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

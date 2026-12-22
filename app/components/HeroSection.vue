@@ -41,14 +41,14 @@ import { businessInfo } from '~/data/business'
         <!-- Text Content -->
         <div class="text-center lg:col-span-7 lg:text-right" data-aos="fade-up">
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-blue-600/20 px-4 py-1.5 text-xs font-semibold text-sky-200 backdrop-blur-sm sm:text-sm"
+            class="inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-blue-600/25 px-4 py-1.5 text-sm font-semibold text-sky-100 backdrop-blur-sm"
           >
             <span class="h-2 w-2 animate-pulse rounded-full bg-red-500" />
             <span>{{ businessInfo.area }} • {{ businessInfo.availability }}</span>
           </div>
 
           <h1
-            class="mt-6 text-3xl font-bold leading-snug text-white sm:text-5xl sm:leading-tight"
+            class="mt-6 text-4xl font-bold leading-snug text-white sm:text-5xl sm:leading-tight lg:text-[52px]"
           >
             {{ businessInfo.name }}
             <span class="block text-red-500">
@@ -56,7 +56,7 @@ import { businessInfo } from '~/data/business'
             </span>
           </h1>
 
-          <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg lg:mx-0">
+          <p class="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-slate-100 sm:text-lg lg:mx-0">
             {{ businessInfo.tagline }}
           </p>
 
@@ -102,10 +102,10 @@ import { businessInfo } from '~/data/business'
               :key="item.label"
               class="rounded-2xl border border-white/15 bg-white/10 p-3.5 text-center backdrop-blur-md"
             >
-              <div class="text-base font-bold text-sky-300 sm:text-lg">
+              <div class="text-lg font-bold text-sky-300 sm:text-xl">
                 {{ item.value }}
               </div>
-              <div class="mt-0.5 text-xs text-slate-200">
+              <div class="mt-0.5 text-xs font-semibold text-slate-100 sm:text-sm">
                 {{ item.label }}
               </div>
             </div>
@@ -130,8 +130,8 @@ import { businessInfo } from '~/data/business'
                   ✓
                 </span>
                 <div class="text-right">
-                  <div class="text-xs font-bold text-white">أوناش هيدروليك</div>
-                  <div class="text-[11px] text-slate-300">لأعلى الأدوار بدون خدش</div>
+                  <div class="text-sm font-bold text-white">أوناش هيدروليك</div>
+                  <div class="text-xs font-medium text-slate-200">لأعلى الأدوار بدون خدش</div>
                 </div>
               </div>
             </div>
@@ -145,8 +145,8 @@ import { businessInfo } from '~/data/business'
                   ★
                 </span>
                 <div class="text-right">
-                  <div class="text-xs font-bold text-white">سيارات مغلقة</div>
-                  <div class="text-[11px] text-slate-300">أمان كامل 100%</div>
+                  <div class="text-sm font-bold text-white">سيارات مغلقة</div>
+                  <div class="text-xs font-medium text-slate-200">أمان كامل 100%</div>
                 </div>
               </div>
             </div>
